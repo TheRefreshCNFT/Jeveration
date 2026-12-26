@@ -46,7 +46,7 @@ def hed_map(img, device="cuda"):
     """uint8 [H, W, 3] photo -> uint8 [H, W, 3] soft edge map (mean of the five side outputs, sigmoid)"""
     from huggingface_hub import hf_hub_download
     net = _ControlNetHED()
-    net.load_state_dict(torch.load(hf_hub_download("lllyasviel/Annotators", "ControlNetHED.pth"), map_location="cpu"), strict=True)
+    net.load_state_dict(torch.load(hf_hub_download("lllyasviel/Annotators", "ControlNetHED.pth"), map_location="cpu", weights_only=True), strict=True)
     net = net.to(device).eval()
     h, w = img.shape[:2]
     ps = net(torch.from_numpy(img.astype(np.float32)).permute(2, 0, 1)[None].to(device))
